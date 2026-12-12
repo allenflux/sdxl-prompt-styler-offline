@@ -1,0 +1,15 @@
+[project]
+name = "sdxl-prompt-styler-offline"
+description = "Offline-ready, memory-guarded repackaging of sdxl_prompt_styler with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "1.0.1"
+license = { file = "LICENSE" }
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/sdxl-prompt-styler-offline"
+Upstream = "https://github.com/twri/sdxl_prompt_styler"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "sdxl_prompt_styler (Offline)"
+Icon = ""
