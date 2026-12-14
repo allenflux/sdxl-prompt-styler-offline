@@ -1,25 +1,20 @@
-# sdxl prompt styler
+<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="SDXL Prompt Styler · 按风格模板生成正向与负向提示词"></h1>
+
+<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/128-sdxl-style.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
 
 将自定义描述填入 SDXL 风格模板，生成配套的正向与负向提示词。可保留同一主体描述，切换不同模板比较光线、色彩与构图。
 
-[节点索引](#catalog)　·　[示例工作流 ↗](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/128-sdxl-style.json)　·　[打包说明](PACKAGING.md)　·　[许可协议](LICENSE)　·　[原版说明](#original)
-
 ## 使用示例
 
-```mermaid
-flowchart LR
-    A["编写主体描述"] --> B["选择画面风格模板"] --> C["生成正负提示词"] --> D["切换模板对比画面"]
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style C fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style D fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![编写主体描述 → 选择画面风格模板 → 生成正负提示词 → 切换模板对比画面](docs-cn/art/workflow.svg)
+
+<a name="install"></a>
 
 ## 安装与定位
 
 接口参考版本 **1.0.4**　·　**2** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
 
-在已配置对应 Registry 的 ComfyUI 环境中，使用以下命令安装指定版本。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
 
 ```bash
 comfy node install sdxl-prompt-styler-offline@1.0.4 --mode local --no-deps --exit-on-fail
@@ -31,7 +26,7 @@ comfy node install sdxl-prompt-styler-offline@1.0.4 --mode local --no-deps --exi
 
 ## 节点索引
 
-点击节点名查看接线图。蓝色表示必填项，橙色表示可选项，绿色表示输出。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
+点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
 
 | 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
 |:---|:---|---:|:---|
@@ -44,15 +39,7 @@ comfy node install sdxl-prompt-styler-offline@1.0.4 --mode local --no-deps --exi
 
 工作流标识 `SDXLPromptStyler`　·　菜单 `utils`
 
-```mermaid
-flowchart LR
-    N["SDXL Prompt Styler"]
-    A["text_positive · STRING<br/>text_negative · STRING<br/>style · COMBO<br/>log_prompt · BOOLEAN<br/>另有 2 项"] -->|必填| N
-    N -->|输出| Z["text_positive · STRING<br/>text_negative · STRING"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SDXL Prompt Styler · 接线图](docs-cn/art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -71,15 +58,7 @@ flowchart LR
 
 工作流标识 `SDXLPromptStylerAdvanced`　·　菜单 `utils`
 
-```mermaid
-flowchart LR
-    N["SDXL Prompt Styler Advanced"]
-    A["text_positive_g · STRING<br/>text_positive_l · STRING<br/>text_negative · STRING<br/>style · COMBO<br/>另有 3 项"] -->|必填| N
-    N -->|输出| Z["text_positive_g · STRING<br/>text_positive_l · STRING<br/>text_positive · STRING<br/>text_negative_g · STRING<br/>另有 2 项"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![SDXL Prompt Styler Advanced · 接线图](docs-cn/art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -96,6 +75,10 @@ flowchart LR
 | 输出 4 | `text_negative_g` | `STRING` | 文本 |
 | 输出 5 | `text_negative_l` | `STRING` | 文本 |
 | 输出 6 | `text_negative` | `STRING` | 文本 |
+
+## 参考资料
+
+[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
 
 <a name="original"></a>
 
