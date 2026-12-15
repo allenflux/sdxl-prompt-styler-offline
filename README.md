@@ -1,41 +1,74 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="SDXL Prompt Styler · 按风格模板生成正向与负向提示词"></h1>
+# SDXL Prompt Styler
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a>　<a href="https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/128-sdxl-style.json"><img src="docs-cn/art/example.svg" alt="示例工作流" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-将自定义描述填入 SDXL 风格模板，生成配套的正向与负向提示词。可保留同一主体描述，切换不同模板比较光线、色彩与构图。
+## 简介
 
-## 使用示例
+将自定义描述填入 SDXL 风格模板，生成配套的正向与负向提示词。
 
-![编写主体描述 → 选择画面风格模板 → 生成正负提示词 → 切换模板对比画面](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 分别选择正向和负向提示词模板
+- 支持为 SDXL 的全局与局部编码器提供不同描述
+
+<a name="catalog"></a>
+
+[查看全部 2 个节点及接线图](#ports)
+
+## 示例
+
+<details>
+<summary>为同一主体试用不同画风</summary>
+
+将主体描述填入风格模板，一次生成配套的正向与负向提示词。保持主体和种子一致，轮换不同模板，比较光线、色彩和构图。
+
+相关节点　[SDXL Prompt Styler](#node-1)
+
+![为同一主体试用不同画风](docs-cn/art/workflow.svg)
+
+![SDXL Prompt Styler 接线图](docs-cn/art/node-001.svg)
+
+</details>
+
+<details>
+<summary>分开设置双路提示词</summary>
+
+在 `base` 样式下，全局描述为 `paper lantern`，局部描述为 `evening`，两路共用负向词 `noise`。
+
+示例节点　[SDXL Prompt Styler Advanced](#node-2)
+
+![分开设置双路提示词](docs-cn/art/node-002.svg)
+
+</details>
+
+## ComfyUI 工作流
+
+[分开设置双路提示词 · API JSON](https://github.com/allenflux/comfyui-workflow-checks/blob/main/workflows/128-sdxl-style.json)
+
+预览文本应包含 `paper lantern`。
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.4**　·　**2** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install sdxl-prompt-styler-offline@1.0.4 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **SDXL Prompt Styler**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `SDXL Prompt Styler`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+<a name="ports"></a>
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [SDXL Prompt Styler](#node-1) | `SDXLPromptStyler` | 6 / 0 | `STRING` |
-| [SDXL Prompt Styler Advanced](#node-2) | `SDXLPromptStylerAdvanced` | 7 / 0 | `STRING` |
+## 参数与接线图
 
 <a name="node-1"></a>
 
-### SDXL Prompt Styler
+<details>
+<summary>SDXL Prompt Styler</summary>
 
 工作流标识 `SDXLPromptStyler`　·　菜单 `utils`
 
@@ -52,9 +85,12 @@ comfy node install sdxl-prompt-styler-offline@1.0.4 --mode local --no-deps --exi
 | 输出 1 | `text_positive` | `STRING` | 文本 |
 | 输出 2 | `text_negative` | `STRING` | 文本 |
 
+</details>
+
 <a name="node-2"></a>
 
-### SDXL Prompt Styler Advanced
+<details>
+<summary>SDXL Prompt Styler Advanced</summary>
 
 工作流标识 `SDXLPromptStylerAdvanced`　·　菜单 `utils`
 
@@ -76,13 +112,13 @@ comfy node install sdxl-prompt-styler-offline@1.0.4 --mode local --no-deps --exi
 | 输出 5 | `text_negative_l` | `STRING` | 文本 |
 | 输出 6 | `text_negative` | `STRING` | 文本 |
 
-## 参考资料
+</details>
 
-[打包说明](PACKAGING.md)　 / 　[许可协议](LICENSE)　 / 　[原版说明](#original)
+---
+
+[打包说明](PACKAGING.md) · [许可协议](LICENSE)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
